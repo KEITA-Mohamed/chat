@@ -1,0 +1,57 @@
+services:
+  app:  # Nom du service pour l'application Node.js
+    build:  # On construit l'image Docker à partir du Dockerfile dans le dossier courant
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: node_chat  # Nom personnalisé du conteneur pour faciliter les commandes Docker
+    ports:
+      - "3000:3000"  # Redirige le port 3000 du conteneur vers le port 3000 de ta machine hôte
+    volumes:
+      - ./api:/usr/src/app  # Monte le dossier actuel (code source) dans le conteneur (pratique pour le dev)
+    depends_on:
+      - mongodb  # Ce service dépend du service Mongo (il démarre après)
+    environment:
+      - MONGO_URL=mongodb://mongo:27017/mydb  # Variable d’environnement avec l’URL MongoDB
+    command: npm run dev
+
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: chat_react
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./client:/app
+      - /app/node_modules
+    working_dir: /app
+    command: npm run dev
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+
+  mongodb:
+    image: mongo:6
+    container_name: mongodb_chat
+    restart: always
+    volumes:
+      - ./data:/data/db
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: mydatabase
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+
+  mongo-express:
+    image: mongo-express
+    container_name: mongo-express-chat
+    restart: always
+    depends_on:
+      - mongodb
+    ports:
+      - "8081:8081"
+
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: admin
+      ME_CONFIG_MONGODB_ADMINPASSWORD: password
+      ME_CONFIG_MONGODB_URL: mongodb://admin:password@mongodb:27017/

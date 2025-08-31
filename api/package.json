@@ -1,0 +1,40 @@
+{
+  "name": "chat",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "build/app.js",
+  "scripts": {
+    "start-seed": "ts-node src/database/seedTest.ts",
+    "start": "node build/app.js",
+    "dev": "nodemon --watch src --ext ts --exec \"node --loader ts-node/esm src/app.ts\"",
+    "build": "tsc",
+    "start:windows": "tsc-watch --onSuccess \"node ./build/app.js\"",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "ts-node": {
+    "esm": true,
+    "experimentalSpecifierResolution": "explicit"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@types/jsonwebtoken": "^9.0.9",
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "errorhandler": "^1.5.1",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.13.2",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^5.0.2",
+    "@types/errorhandler": "^1.5.3",
+    "@types/express": "^5.0.1",
+    "@types/morgan": "^1.9.9",
+    "nodemon": "^3.1.9",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.3"
+  }
+}
